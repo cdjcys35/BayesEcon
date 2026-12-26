@@ -5,7 +5,7 @@
     "colab": {
       "provenance": [],
       "gpuType": "T4",
-      "authorship_tag": "ABX9TyPH4N+Zqm4/JmefK83W7vup",
+      "authorship_tag": "ABX9TyN7W4/uh3bHsskC4WSWvUC+",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -35,22 +35,19 @@
           "base_uri": "https://localhost:8080/"
         },
         "id": "f25e3e6a",
-        "outputId": "aed923c7-a6b5-426a-dedc-fbd2a9bc5e24"
+        "outputId": "1974cfde-8964-4a37-dc09-63285b1e5f81"
       },
       "source": [
-        "%%bash\n",
-        "pip install streamlit langchain-openai langchain-core"
+        "!pip install streamlit langchain-openai langchain-core"
       ],
-      "execution_count": 1,
+      "execution_count": 8,
       "outputs": [
         {
           "output_type": "stream",
           "name": "stdout",
           "text": [
-            "Collecting streamlit\n",
-            "  Downloading streamlit-1.69.0-py3-none-any.whl.metadata (14 kB)\n",
-            "Collecting langchain-openai\n",
-            "  Downloading langchain_openai-1.8.11-py3-none-any.whl.metadata (3.5 kB)\n",
+            "Requirement already satisfied: streamlit in /usr/local/lib/python3.13/dist-packages (1.69.0)\n",
+            "Requirement already satisfied: langchain-openai in /usr/local/lib/python3.13/dist-packages (1.8.11)\n",
             "Requirement already satisfied: langchain-core in /usr/local/lib/python3.13/dist-packages (1.9.5)\n",
             "Requirement already satisfied: altair!=5.4.0,!=5.4.1,<7,>=5.0.0 in /usr/local/lib/python3.13/dist-packages (from streamlit) (6.4.0)\n",
             "Requirement already satisfied: click<9,>=7.0 in /usr/local/lib/python3.13/dist-packages (from streamlit) (8.5.1)\n",
@@ -58,8 +55,7 @@
             "Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.13/dist-packages (from streamlit) (26.4)\n",
             "Requirement already satisfied: pandas<4,>=1.5.3 in /usr/local/lib/python3.13/dist-packages (from streamlit) (2.2.3)\n",
             "Requirement already satisfied: pillow<14,>=9.2.0 in /usr/local/lib/python3.13/dist-packages (from streamlit) (13.0.0)\n",
-            "Collecting pydeck<1,>=0.8.0b4 (from streamlit)\n",
-            "  Downloading pydeck-0.9.4-py2.py3-none-any.whl.metadata (4.2 kB)\n",
+            "Requirement already satisfied: pydeck<1,>=0.8.0b4 in /usr/local/lib/python3.13/dist-packages (from streamlit) (0.9.4)\n",
             "Requirement already satisfied: protobuf<8,>=5.26.1 in /usr/local/lib/python3.13/dist-packages (from streamlit) (6.33.6)\n",
             "Requirement already satisfied: pyarrow!=25.0.0,<27,>=12.0.0 in /usr/local/lib/python3.13/dist-packages (from streamlit) (23.0.1)\n",
             "Requirement already satisfied: requests<3,>=2.27 in /usr/local/lib/python3.13/dist-packages (from streamlit) (2.34.2)\n",
@@ -114,15 +110,7 @@
             "Requirement already satisfied: jiter<1,>=0.10.0 in /usr/local/lib/python3.13/dist-packages (from openai>=2.45.0->langchain-openai) (0.20.1)\n",
             "Requirement already satisfied: tqdm>4 in /usr/local/lib/python3.13/dist-packages (from openai>=2.45.0->langchain-openai) (4.67.3)\n",
             "Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.13/dist-packages (from python-dateutil>=2.8.2->pandas<4,>=1.5.3->streamlit) (1.17.0)\n",
-            "Requirement already satisfied: regex in /usr/local/lib/python3.13/dist-packages (from tiktoken>=0.7.0->langchain-openai) (2025.11.3)\n",
-            "Downloading streamlit-1.69.0-py3-none-any.whl (11.6 MB)\n",
-            "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 124.4 MB/s  0:00:00\n",
-            "Downloading pydeck-0.9.4-py2.py3-none-any.whl (13.1 MB)\n",
-            "   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 150.1 MB/s  0:00:00\n",
-            "Downloading langchain_openai-1.8.11-py3-none-any.whl (162 kB)\n",
-            "Installing collected packages: pydeck, streamlit, langchain-openai\n",
-            "\n",
-            "Successfully installed langchain-openai-1.8.11 pydeck-0.9.4 streamlit-1.69.0\n"
+            "Requirement already satisfied: regex in /usr/local/lib/python3.13/dist-packages (from tiktoken>=0.7.0->langchain-openai) (2025.11.3)\n"
           ]
         }
       ]
@@ -134,7 +122,7 @@
           "base_uri": "https://localhost:8080/"
         },
         "id": "9164c922",
-        "outputId": "28714cc4-9a05-498b-a4c2-c539d18d9f63"
+        "outputId": "8c989dce-bfdc-455d-a30d-d298911eefd5"
       },
       "source": [
         "%%writefile retriever.py\n",
@@ -181,93 +169,16 @@
         "\n",
         "retriever = MockRetriever()"
       ],
-      "execution_count": 2,
+      "execution_count": 9,
       "outputs": [
         {
           "output_type": "stream",
           "name": "stdout",
           "text": [
-            "Writing retriever.py\n"
+            "Overwriting retriever.py\n"
           ]
         }
       ]
-    },
-    {
-      "cell_type": "code",
-      "source": [
-        "import streamlit as st\n",
-        "from langchain_openai import ChatOpenAI\n",
-        "from langchain_core.messages import SystemMessage, HumanMessage, AIMessage, ToolMessage\n",
-        "import retriever\n",
-        "\n",
-        "\n",
-        "# 모델 초기화\n",
-        "llm = ChatOpenAI(model=\"gpt-4o-mini\")\n",
-        "\n",
-        "# 사용자의 메시지 처리하기 위한 함수\n",
-        "def get_ai_response(messages, docs):\n",
-        "    response = retriever.document_chain.stream({\n",
-        "        \"messages\": messages,\n",
-        "        \"context\": docs\n",
-        "    })\n",
-        "\n",
-        "    for chunk in response:\n",
-        "        yield chunk\n",
-        "\n",
-        "# Streamlit 앱\n",
-        "st.title(\"💬 GPT-4o Langchain Chat\")\n",
-        "\n",
-        "# 스트림릿 session_state에 메시지 저장\n",
-        "if \"messages\" not in st.session_state:\n",
-        "    st.session_state[\"messages\"] = [\n",
-        "        SystemMessage(\"너는 문서에 기반해 답변하는 도시 정책 전문가야 \"),\n",
-        "        AIMessage(\"How can I help you?\")\n",
-        "    ]\n",
-        "\n",
-        "# 스트림릿 화면에 메시지 출력\n",
-        "for msg in st.session_state.messages:\n",
-        "    if msg.content:\n",
-        "        if isinstance(msg, SystemMessage):\n",
-        "            st.chat_message(\"system\").write(msg.content)\n",
-        "        elif isinstance(msg, AIMessage):\n",
-        "            st.chat_message(\"assistant\").write(msg.content)\n",
-        "        elif isinstance(msg, HumanMessage):\n",
-        "            st.chat_message(\"user\").write(msg.content)\n",
-        "\n",
-        "# 사용자 입력 처리\n",
-        "if prompt := st.chat_input():\n",
-        "    st.chat_message(\"user\").write(prompt) # 사용자 메시지 출력\n",
-        "    st.session_state.messages.append(HumanMessage(prompt)) # 사용자 메시지 저장\n",
-        "\n",
-        "    augmented_query = retriever.query_augmentation_chain.invoke({\n",
-        "        \"messages\": st.session_state[\"messages\"],\n",
-        "        \"query\": prompt,\n",
-        "    })\n",
-        "    print(\"augmented_query\\t\", augmented_query)\n",
-        "\n",
-        "    # 관련 문서 검색\n",
-        "    print(\"관련 문서 검색\")\n",
-        "    docs = retriever.retriever.invoke(f\"{prompt}\\n{augmented_query}\")\n",
-        "\n",
-        "    for doc in docs:\n",
-        "        print('---------------')\n",
-        "        print(doc)\n",
-        "        with st.expander(f\"**문서:** {doc.metadata.get('source', '알 수 없음')}\"):\n",
-        "            # 파일명과 페이지 정보 표시\n",
-        "            st.write(f\"**page:**{doc.metadata.get('page', '')}\")\n",
-        "            st.write(doc.page_content)\n",
-        "    print(\"===============\")\n",
-        "\n",
-        "    with st.spinner(f\"AI가 답변을 준비 중입니다... '{augmented_query}'\"):\n",
-        "        response = get_ai_response(st.session_state[\"messages\"], docs)\n",
-        "        result = st.chat_message(\"assistant\").write_stream(response) # AI 메시지 출력\n",
-        "    st.session_state[\"messages\"].append(AIMessage(result)) # AI 메시지 저장\n"
-      ],
-      "metadata": {
-        "id": "pcCDAC-h7C29"
-      },
-      "execution_count": null,
-      "outputs": []
     },
     {
       "cell_type": "code",
@@ -276,7 +187,7 @@
           "base_uri": "https://localhost:8080/"
         },
         "id": "b372e959",
-        "outputId": "a1973fe1-e3c6-4d8d-da27-03af5efe2203"
+        "outputId": "5514055c-0554-43b6-96e9-fe2621112fb3"
       },
       "source": [
         "code = \"\"\"import os\n",
@@ -322,7 +233,7 @@
         "\n",
         "print(\"retriever.py 파일이 성공적으로 작성되었습니다!\")"
       ],
-      "execution_count": 5,
+      "execution_count": 7,
       "outputs": [
         {
           "output_type": "stream",
